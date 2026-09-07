@@ -206,31 +206,9 @@ spec:
   location: MESH_EXTERNAL
   ports:
   - number: 443
-    name: https
-    protocol: HTTP
+    name: tls
+    protocol: TLS
   resolution: DNS
-
----
-apiVersion: networking.istio.io/v1
-kind: VirtualService
-metadata:
-  name: dummyjson-vs
-  namespace: frases
-spec:
-  gateways:
-  - mesh
-  hosts:
-  - dummyjson.com
-  http:
-  - retries:
-      attempts: 3
-      perTryTimeout: 10s
-    route:
-    - destination:
-        host: dummyjson.com
-        port:
-          number: 443
-    timeout: 30s
 
 ---
 apiVersion: networking.istio.io/v1
@@ -242,8 +220,7 @@ spec:
   host: dummyjson.com
   trafficPolicy:
     tls:
-      mode: SIMPLE
-      sni: dummyjson.com
+      mode: PASSTHROUGH
 
 
 # ---
