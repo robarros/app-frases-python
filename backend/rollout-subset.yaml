@@ -156,8 +156,6 @@ metadata:
   namespace: frases
 spec:
   hosts:
-  - svc-backend                      
-  - svc-backend.frases                      
   - svc-backend.frases.svc.cluster.local
   gateways:
   - mesh

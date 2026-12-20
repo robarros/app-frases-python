@@ -233,8 +233,6 @@ metadata:
 spec:
   hosts:
     - "frases.virtualti.net"
-    - "svc-api-front"
-    - "svc-api-front.frases"
     - "svc-api-front.frases.svc.cluster.local"
   gateways:
     - frases-gateway
