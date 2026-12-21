@@ -1,0 +1,33 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-api-front-to-backend
+  namespace: frases
+spec:
+  description: "Permite conexoes de entrada no backend vindas do frontend (api-front)"
+  endpointSelector:
+    matchLabels:
+      app: backend
+  ingress:
+    # Permite o frontend (api-front) conectar na porta 8080/TCP do backend
+    - fromEndpoints:
+        - matchLabels:
+            app: api-front
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    # Permite healthchecks do Kubelet (liveness/readiness probes nas portas 8080 e 15021/15020 do Istio)
+    - fromEntities:
+        - host
+    # Permite scrape de metricas do Envoy/Istio (ex.: Datadog Agent na porta 15020/15090)
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: datadog
+            agent.datadoghq.com/component: agent
+      toPorts:
+        - ports:
+            - port: "15020"
+              protocol: TCP
+            - port: "15090"
+              protocol: TCP
