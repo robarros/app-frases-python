@@ -121,12 +121,13 @@ spec:
   selector:
     app: backend
   ports:
-  - protocol: TCP
+  - name: http
+    protocol: TCP
     port: 8080
     targetPort: 8080
 
 ---
-apiVersion: networking.istio.io/v1beta1
+apiVersion: networking.istio.io/v1
 kind: DestinationRule
 metadata:
   name: backend-destrule
@@ -167,9 +168,9 @@ spec:
     timeout: 25s
     retries:
       attempts: 2
-      perTryTimeout: 12s
+      perTryTimeout: 8s
       retryOn: "reset,connect-failure,retriable-4xx"
-    fault:
+    # fault:
       # abort:
       #   percentage:
       #     value: 50        
