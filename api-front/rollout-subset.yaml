@@ -145,9 +145,6 @@ metadata:
   namespace: frases
 spec:
   host: svc-api-front.frases.svc.cluster.local
-  trafficPolicy:
-    tls:
-      mode: DISABLE
   # trafficPolicy:
   #   loadBalancer:
   #     simple: ROUND_ROBIN
@@ -176,7 +173,6 @@ spec:
   - port: 80
     name: http
     protocol: TCP
-    targetPort: 80
 
 ---
 apiVersion: networking.k8s.io/v1
@@ -185,7 +181,6 @@ metadata:
   name: frases-ingress
   namespace: frases
   annotations:
-    kubernetes.io/ingress.class: "nginx"
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
     external-dns.alpha.kubernetes.io/hostname: "frases.virtualti.net"
     external-dns.alpha.kubernetes.io/target: "150.136.247.86"
