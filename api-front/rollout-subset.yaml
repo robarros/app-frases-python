@@ -198,9 +198,9 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: istio-gateway-external
+            name: svc-api-front
             port:
-              number: 80
+              number: 8080
 
 ---
 apiVersion: networking.istio.io/v1
