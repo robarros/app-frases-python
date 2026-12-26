@@ -185,7 +185,7 @@ metadata:
     external-dns.alpha.kubernetes.io/hostname: "frases.virtualti.net"
     external-dns.alpha.kubernetes.io/target: "150.136.247.86"
 spec:
-  ingressClassName: nginx
+  ingressClassName: cilium
   tls:
   - hosts:
     - frases.virtualti.net
