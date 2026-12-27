@@ -41,7 +41,7 @@ spec:
     spec:
       containers:
         - name: api-front
-          image: robarros/api-front:v14
+          image: robarros/api-front:v15
           ports:
             - containerPort: 8080
           livenessProbe:
