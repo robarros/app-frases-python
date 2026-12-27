@@ -14,7 +14,7 @@ spec:
   revisionHistoryLimit: 10
   selector:
     matchLabels:
-      app: api-front
+      app: "api-front"
   template:
     metadata:
       labels:
