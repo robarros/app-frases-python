@@ -165,11 +165,11 @@ spec:
     match:
     - uri:
         prefix: /
-    timeout: 25s
+    timeout: 12s
     retries:
       attempts: 2
-      perTryTimeout: 8s
-      retryOn: "reset,connect-failure,retriable-4xx"
+      perTryTimeout: 4s
+      retryOn: "5xx,gateway-error,reset,connect-failure,retriable-4xx"
     # fault:
       # abort:
       #   percentage:

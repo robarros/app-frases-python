@@ -67,7 +67,7 @@ async def frases():
     try:
         logger.info("GET /frases chamada")
 
-        async with httpx.AsyncClient(timeout=10.0) as client:
+        async with httpx.AsyncClient(timeout=3.5) as client:
             response = await client.get(
                 QUOTE_URL,
                 headers={"User-Agent": "service2/1.0"},

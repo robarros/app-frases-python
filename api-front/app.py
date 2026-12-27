@@ -102,7 +102,7 @@ async def frases(request: Request):
         # Incrementa contador de requisições (usado para calcular rate no Datadog)
         statsd.increment("frases.requests", tags=["endpoint:/frases"])
 
-        async with httpx.AsyncClient(timeout=5.0) as client:
+        async with httpx.AsyncClient(timeout=15.0) as client:
             response = await client.get(SERVICE2_URL)
             response.raise_for_status()
             result = response.json()
