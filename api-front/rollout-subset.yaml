@@ -161,20 +161,6 @@ spec:
         app: api-front
 
 ---
-apiVersion: v1
-kind: Service
-metadata:
-  name: istio-gateway-external
-  namespace: frases
-spec:
-  type: ExternalName
-  externalName: istio-gateway.istio-system.svc.cluster.local
-  ports:
-  - port: 80
-    name: http
-    protocol: TCP
-
----
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -202,33 +188,14 @@ spec:
 
 ---
 apiVersion: networking.istio.io/v1
-kind: Gateway
-metadata:
-  name: frases-gateway
-  namespace: frases
-spec:
-  selector:
-    app: istio-gateway
-  servers:
-    - port:
-        number: 80
-        name: http
-        protocol: HTTP
-      hosts:
-        - "frases.virtualti.net"
-
----
-apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
   name: api-front-vs
   namespace: frases
 spec:
   hosts:
-    - "frases.virtualti.net"
     - "svc-api-front.frases.svc.cluster.local"
   gateways:
-    - frases-gateway
     - mesh
   http:
     - name: primary
